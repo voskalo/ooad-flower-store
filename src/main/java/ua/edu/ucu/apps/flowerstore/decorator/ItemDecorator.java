@@ -3,12 +3,26 @@ package ua.edu.ucu.apps.flowerstore.decorator;
 import ua.edu.ucu.apps.flowerstore.store.Item;
 
 /**
- * Base decorator. TODO: keep the wrapped item and forward to it; let subclasses add their own
- * price and description (see the diagram in the README).
+ * Base decorator. It keeps the wrapped item and forwards price and description to it.
+ * Subclasses call {@code super} and add only what they add.
  */
 public abstract class ItemDecorator implements Item {
+    private final Item item;
 
     protected ItemDecorator(Item item) {
-        // TODO
+        if (item == null) {
+            throw new IllegalArgumentException("a decorator needs an item to wrap");
+        }
+        this.item = item;
+    }
+
+    @Override
+    public String getDescription() {
+        return item.getDescription();
+    }
+
+    @Override
+    public double getPrice() {
+        return item.getPrice();
     }
 }
