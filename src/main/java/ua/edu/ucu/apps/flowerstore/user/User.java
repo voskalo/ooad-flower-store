@@ -1,37 +1,29 @@
 package ua.edu.ucu.apps.flowerstore.user;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * A "bloated" class: four constructors, and every new field adds more.
- * TODO: replace the constructors with the Builder below and make User immutable
- * (no setters, no public constructors). UserBuilderTest shows the exact API.
+ * A user, created with {@link #builder()}. Optional fields have defaults, and a new field adds
+ * one builder method instead of another constructor. User is immutable: no setters, and the
+ * occupations list cannot be changed.
  */
 public class User {
-    private String name;
-    private int age;
-    private Gender gender;
-    private double weight;
-    private double height;
+    private final String name;
+    private final int age;
+    private final Gender gender;
+    private final double weight;
+    private final double height;
+    private final List<String> occupations;
 
-    public User(String name, int age, Gender gender, double weight, double height) {
-        this.name = name;
-        this.age = age;
-        this.gender = gender;
-        this.weight = weight;
-        this.height = height;
-    }
-
-    public User(String name, int age, Gender gender) {
-        this(name, age, gender, 0, 0);
-    }
-
-    public User(String name, Gender gender) {
-        this(name, 0, gender, 0, 0);
-    }
-
-    public User(String name) {
-        this(name, 0, null, 0, 0);
+    private User(Builder builder) {
+        this.name = builder.name;
+        this.age = builder.age;
+        this.gender = builder.gender;
+        this.weight = builder.weight;
+        this.height = builder.height;
+        this.occupations = List.copyOf(builder.occupations);
     }
 
     public static Builder builder() {
@@ -59,38 +51,57 @@ public class User {
     }
 
     public List<String> getOccupations() {
-        throw new UnsupportedOperationException("TODO");
+        return occupations;
     }
 
     public static final class Builder {
+        private String name;
+        private int age;
+        private Gender gender;
+        private double weight;
+        private double height;
+        private final List<String> occupations = new ArrayList<>();
 
         public Builder name(String name) {
-            throw new UnsupportedOperationException("TODO");
+            this.name = name;
+            return this;
         }
 
         public Builder age(int age) {
-            throw new UnsupportedOperationException("TODO");
+            if (age < 0) {
+                throw new IllegalArgumentException("age must not be negative: " + age);
+            }
+            this.age = age;
+            return this;
         }
 
         public Builder gender(Gender gender) {
-            throw new UnsupportedOperationException("TODO");
+            this.gender = gender;
+            return this;
         }
 
         public Builder weight(double weight) {
-            throw new UnsupportedOperationException("TODO");
+            this.weight = weight;
+            return this;
         }
 
         public Builder height(double height) {
-            throw new UnsupportedOperationException("TODO");
+            this.height = height;
+            return this;
         }
 
         /** Adds one occupation (like Lombok's @Singular). */
         public Builder occupation(String occupation) {
-            throw new UnsupportedOperationException("TODO");
+            occupations.add(Objects.requireNonNull(occupation, "occupation"));
+            return this;
         }
 
+        /** Builds the user. The name is required. */
         public User build() {
-            throw new UnsupportedOperationException("TODO");
+            if (name == null) {
+                throw new IllegalStateException("name is required");
+            }
+            return new User(this);
         }
     }
 }
