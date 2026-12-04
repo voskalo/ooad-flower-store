@@ -2,19 +2,21 @@ package ua.edu.ucu.apps.flowerstore.decorator;
 
 import ua.edu.ucu.apps.flowerstore.store.Item;
 
-/** TODO: see the price in the README. */
+/** Ties the bucket with a ribbon: costs 40 more. */
 public class RibbonDecorator extends ItemDecorator {
+    private static final double PRICE = 40;
+
     public RibbonDecorator(Item item) {
         super(item);
     }
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getPrice() + PRICE;
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getDescription() + ", with a ribbon";
     }
 }
