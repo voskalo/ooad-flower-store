@@ -2,19 +2,21 @@ package ua.edu.ucu.apps.flowerstore.decorator;
 
 import ua.edu.ucu.apps.flowerstore.store.Item;
 
-/** TODO: see the price in the README. */
+/** Wraps the bucket in paper: costs 13 more. */
 public class PaperDecorator extends ItemDecorator {
+    private static final double PRICE = 13;
+
     public PaperDecorator(Item item) {
         super(item);
     }
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getPrice() + PRICE;
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getDescription() + ", wrapped in paper";
     }
 }
